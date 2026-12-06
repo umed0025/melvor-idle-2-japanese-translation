@@ -1,0 +1,32 @@
+{
+  "backstories": [
+    "It's you.",
+    "You've made the most of your youth, taking every chance you have gotten to see more and more of your tiny slice of the world. From the windswept shores to the outer edge of the Elder Grove, each step you've taken has been mirrored by your best friend and constant companion.\n\nThey arrived in the village alone, much like you had just a year prior. Orphans weren't an uncommon sight this far into the woods, but it'd been the second Azamire had seen in a decade. Townsfolk would give you scraps of food or simple tasks when they had a couple coins to spare, but such opportunities were few and far between. It was only natural the two of you began to watch out and provide for one another. Life got easier as you aged and proved you were capable of more than mopping floors or picking cabbages.\n\nDespite the scarcity, the skipped meals, and the cold nights, your companion was a constant beaming light that helped you through your formative years, and they'd say the same for you. You've ventured from the Saltwind Bay to the outer edge of the Elder Grove, stopping to search under every rock, overturned tree, and dark cave in-between with them two steps behind or one step ahead. Brave, talented, and kind to a fault, you couldn't imagine spending time with anyone else.\n\nTheir name is..."
+  ],
+  "conditions": [
+    "Must be able to defeat a [color=#FFD16D]Combat Level 15[/color] [u]Dungeon Boss[/u] multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 1[/color] Enemy using [color=#FFD16D]Ranged Combat Style[/color]",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 25[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 35[/color] [b][u]Miniboss[/u][/b]",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 36[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 39[/color] [b][u]Pinnacle Boss[/u][/b]",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 40[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 40[/color] [b][u]Miniboss[/u][/b]",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 42[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 45[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 4[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 50[/color] [u]Dungeon Boss[/u]",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 55[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 60[/color] [b][u]Miniboss[/u][/b]",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 67[/color] Enemy multiple times",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 69[/color] [b][u]Pinnacle Boss[/u][/b]",
+    "Must be able to defeat a [color=#FFD16D]Combat Level 8[/color] Enemy"
+  ],
+  "templates": {
+    "MQ23": "Prince Procurement - After the Soulsmith attack on the Linking, you and [Companion Name] follow after Princess Redilok who is out for blood. Will you find the prince at the end of the path, or lose another royal in the process?",
+    "MQ27": "Bring Down The House - The weapon to defeat the Shambling Beast is ready, and a path to the Soulsmith's Ruin is cleared. Prince Cintak and Princess Redilok will lead their people into battle, with you and [Companion Name] at the head. ",
+    "Sand in the Wind": "After a short stay back in Azamire, you and [Companion Name] find it hard to rest. There's still so much to be done. The Ringleader was merely the first step.",
+    "Ship Shape": "In their quest to find the shining tower shown to them by the history book stolen from the Ivory Athenaeum, [Player Name] and [Companion Name] find themselves travelling far north of the capital, to a lonely little fishing village tucked into the coast.",
+    "Tree Trimming": "[Companion Name] has been strangely absent lately, and on the rare chance you do see them, they usually quickly excuse themselves. What's going on?"
+  }
+}
