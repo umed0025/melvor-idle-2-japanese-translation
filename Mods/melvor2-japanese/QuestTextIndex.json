@@ -22,6 +22,9 @@
     "Must be able to defeat a [color=#FFD16D]Combat Level 69[/color] [b][u]Pinnacle Boss[/u][/b]",
     "Must be able to defeat a [color=#FFD16D]Combat Level 8[/color] Enemy"
   ],
+  "steps": [
+    "I'm not going to let [Companion Name] beat me!"
+  ],
   "templates": {
     "MQ23": "Prince Procurement - After the Soulsmith attack on the Linking, you and [Companion Name] follow after Princess Redilok who is out for blood. Will you find the prince at the end of the path, or lose another royal in the process?",
     "MQ27": "Bring Down The House - The weapon to defeat the Shambling Beast is ready, and a path to the Soulsmith's Ruin is cleared. Prince Cintak and Princess Redilok will lead their people into battle, with you and [Companion Name] at the head. ",

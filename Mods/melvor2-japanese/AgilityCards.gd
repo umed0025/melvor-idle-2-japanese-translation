@@ -11,18 +11,9 @@ const TITLE_PATH := ^"UnlockedContainer/VBoxContainer/HeaderContainer/DisplayNam
 const DESCRIPTION_PATH := ^"UnlockedContainer/VBoxContainer/Description"
 const COURSE_DESCRIPTION_PATH := ^"UnlockedContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/SelectedPathContainer/CourseDescriptionLabel"
 
-const DESCRIPTIONS := {
-    "Climbing Grounds": "Primary training grounds for Climbing",
-    "Jumping Grounds": "Primary training grounds for Jumping",
-    "Evading Grounds": "Primary training grounds for Evading",
-    "Balancing Grounds": "Primary training grounds for Balancing",
-    "Rappelling Grounds": "Primary training grounds for Rappelling",
-    "Abyssal Vault": "The Abyssal Vault Escape",
-    "The Sunken Tower": "Navigate the Sunken Tower",
-    "Night Sprints": "Tough courses with speed-based rewards.",
-    "Arenas": "Put your Techniques to the test in these risky Obstacle Courses and be rewarded with Tokens to spend.\n\n[b]An entry cost is required per attempt.[/b]",
-    "Unique Trails": "[b]Unlock specialty content[/b] around the game by completing Unique Trails that gain access to hidden locations around Melvor.\n\n[b]Maps are required to be found prior to attempting.[/b]",
-}
+# Since v0.11.9-alpha.1 the card labels translate the English name and description from the game.
+# Their Japanese descriptions need a wrap mode that can break inside words when the card does not wrap them.
+const WRAPPED_TITLES := ["Arenas", "Unique Trails"]
 const COURSE_DESCRIPTIONS := [
     "Unlocks the [color=#FFD16D]Ashen Tree[/color] in Woodcutting which provide [color=#FFD16D]Ashen Logs[/color] used in various areas of the game.",
     "Unlocks the [color=#FFD16D]Dense Coal Rock[/color] in Mining which is a much more efficient source of [color=#FFD16D]Coal[/color].",
@@ -33,8 +24,6 @@ class Card:
     var title: Label
     var description: RichTextLabel
     var source_title := ""
-    var written_title := ""
-    var written_description := ""
     var original_wrap: TextServer.AutowrapMode = TextServer.AUTOWRAP_OFF
     var adjusted_wrap := false
 
@@ -121,8 +110,7 @@ func _register_card(id: int) -> void:
         return
     var title := node.get_node_or_null(TITLE_PATH) as Label
     var description := node.get_node_or_null(DESCRIPTION_PATH) as RichTextLabel
-    if title == null or description == null or title.auto_translate_mode != Node.AUTO_TRANSLATE_MODE_DISABLED \
-            or not description.bbcode_enabled:
+    if title == null or description == null or not description.bbcode_enabled:
         return
     var card := Card.new()
     card.title = title
@@ -136,7 +124,7 @@ func _register_card(id: int) -> void:
 
 func _unregister_card(id: int) -> void:
     var card := _cards[id]
-    _restore_card(card)
+    _restore_wrap(card)
     _cards.erase(id)
     _stop_refresh_if_unused()
 
@@ -164,47 +152,20 @@ func _refresh_visible_text() -> void:
 
 func _refresh_card(card: Card, japanese: bool) -> void:
     var title := card.title.text
-    if title != card.written_title and title != card.source_title:
+    if title != card.source_title:
         _restore_wrap(card)
-        card.source_title = title if DESCRIPTIONS.has(title) else ""
-        card.written_title = ""
-        card.written_description = ""
-    if card.source_title.is_empty():
-        return
+        card.source_title = title
     if not japanese:
-        _restore_card(card)
-        return
-    if not card.title.is_visible_in_tree():
-        return
-    var translated_title := str(TranslationServer.translate(card.source_title))
-    if title != translated_title:
-        card.title.text = translated_title
-        card.written_title = translated_title
-
-    # The game appends BBCode, so the text property does not contain the displayed description.
-    var source: String = DESCRIPTIONS[card.source_title]
-    if source.is_empty() or card.description.get_parsed_text() != source.replace("[b]", "").replace("[/b]", ""):
-        return
-    var translation := str(TranslationServer.translate(source))
-    if translation != source:
-        if card.source_title in ["Arenas", "Unique Trails"] and not card.adjusted_wrap:
-            card.original_wrap = card.description.autowrap_mode
-            card.description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-            card.adjusted_wrap = true
-        card.description.clear()
-        card.description.append_text(translation)
-        card.written_description = card.description.get_parsed_text()
+        _restore_wrap(card)
+    elif card.title.is_visible_in_tree() and card.title.can_auto_translate():
+        _adjust_wrap(card)
 
 
-func _restore_card(card: Card) -> void:
-    if is_instance_valid(card.title) and not card.written_title.is_empty() and card.title.text == card.written_title:
-        card.title.text = card.source_title
-    if is_instance_valid(card.description) and not card.written_description.is_empty() and card.description.get_parsed_text() == card.written_description:
-        card.description.clear()
-        card.description.append_text(DESCRIPTIONS[card.source_title])
-    _restore_wrap(card)
-    card.written_title = ""
-    card.written_description = ""
+func _adjust_wrap(card: Card) -> void:
+    if card.source_title in WRAPPED_TITLES and not card.adjusted_wrap:
+        card.original_wrap = card.description.autowrap_mode
+        card.description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        card.adjusted_wrap = true
 
 
 func _restore_wrap(card: Card) -> void:

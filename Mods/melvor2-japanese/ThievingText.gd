@@ -3,6 +3,9 @@ extends "LocalizedFormats.gd"
 const DIR := "res://Entities/Thieving/"
 const DETAILS := "MarginContainer/PanelContainer/UnlockedContainer/HBoxContainer/VBoxContainer/"
 const DROP_CHANCES := "MarginContainer/MarginContainer/PanelContainer/MarginContainer/MainContainer/VBoxContainer2/"
+const LABELS := {
+    DIR + "thieving_location_select_view.tscn": ^"UnlockedContainer/VBoxContainer/HeaderContainer/DisplayName",
+}
 const FORMATS := {
     DIR + "thieving_recipe_view.tscn": {
         DETAILS + "MarginContainer/HBoxContainer/MaxHit": "Max Hit: [b]1 - {0:N0}[/b]",
@@ -21,3 +24,7 @@ const FORMATS := {
 
 func _formats_for_scene(scene: String) -> Dictionary:
     return FORMATS.get(scene, {})
+
+
+func _name_label_for_scene(scene: String) -> NodePath:
+    return LABELS.get(scene, ^"")

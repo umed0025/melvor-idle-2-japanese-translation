@@ -27,7 +27,8 @@ const BONFIRE_TIMES := "TopPanel/TopContainer/UnlockedContainer/TimeAvailableCon
 const BONFIRE_LOGS := "MiddleContainer/VBoxContainer/HBoxContainer/"
 const ANIMAL_BREAKDOWN := "VBoxContainer/HBoxContainer/VBoxContainer/"
 const RANCHING_LAND := "RanchingLandView/RanchingLandOverview/ScrollContainer/VBoxContainer/EnclosureBuiltContainer/"
-const ENCLOSURE_FOOD := "MarginContainer/EnclosureView/ScrollContainer/HBoxContainer/VBoxContainer3/EnclosureManagementContent3/FoodManagementDetailsContainer/"
+const PET_OBTAINED_INFO := "PanelContainer/Control/MainContainer/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/ObtainedInfoContainer/"
+const ENCLOSURE_FOOD :="MarginContainer/EnclosureView/ScrollContainer/HBoxContainer/VBoxContainer3/EnclosureManagementContent3/FoodManagementDetailsContainer/"
 # Labels whose whole text is a duration, or a translated sentence that still contains an English duration.
 const DURATION_LABELS := {
     "res://Entities/Farming/farming_plot_non_empty_container.tscn": ["OptionsContainer/TimerProgressBar/VBoxContainer/TimeRemaining"],
@@ -65,6 +66,10 @@ const DURATION_LABELS := {
     "res://Modals/rare_event_observed_modal.tscn":
         ["PanelContainer/MainContainer/BodyContainer/VBoxContainer/VBoxContainer/TimedEventChargesContainer/TimedEventCharges"],
     "res://MainMenu/save_timestamp_view.tscn": ["Timestamp"],
+    "res://Modals/pet_located_modal.tscn": [
+        PET_OBTAINED_INFO + "ObtainedTrainingTimeLabel",
+        PET_OBTAINED_INFO + "ObtainedCharacterAgeLabel",
+    ],
 }
 # The plot timer is a 64px clock texture, and the Japanese units are wider than "2h 29m 54s".
 const PLOT_TIMER := {
@@ -73,7 +78,9 @@ const PLOT_TIMER := {
 }
 const MIN_FIT_FONT_SIZE := 10
 const LEVEL_SPIN_BOX := "PanelContainer/ExperienceContainer/TimeToLevelContainer/HBoxContainer/LevelContainer/LevelSpinBox"
-const LEVEL_PREFIX := "Level"
+const LEVEL_FORMAT := "Level %d"
+# The neighbouring current level label uses this text, so the goal reads the same way.
+const LEVEL_LABEL_FORMAT := "Level {0:n0}"
 const INTERVAL_FORMATS := {
     "res://StatDisplays/interval_display.tscn": {".": "{0:F2}s"},
     "res://StatDisplays/interval_range_display.tscn": {".": "{0:F2}s - {1:F2}s"},
@@ -94,6 +101,7 @@ const EVENT_OFFLINE_FORMAT := "You were offline for [b]{0:numbertime(ms):auto}[/
 const VALUE_FIELD := "{0}"
 const UNITS := {"day": "日", "hour": "時間", "minute": "分", "second": "秒"}
 const SHORT_UNITS := {"d": "日", "h": "時間", "m": "分", "s": "秒"}
+const LESS_THAN := "less than "
 
 var _time_labels: Dictionary[Control, TimeLabel] = {}
 var _period_options: Dictionary[OptionButton, Dictionary] = {}
@@ -108,9 +116,14 @@ var _activity_duration := RegEx.create_from_string("\\[b\\](?<duration>[^\\[\\]]
 var _level_duration := RegEx.create_from_string("^あと\\[b\\](?<duration>[^\\[\\]]+)\\[/b\\]で$")
 var _depletion_duration := RegEx.create_from_string("^(?:(?<item>.+?)が)?なくなるまで(?<duration>.+)$")
 var _trailing_seconds := RegEx.create_from_string("(?<=日|時間|分)[0-9]+秒$")
+# Since v0.11.9-alpha.1 the game can write the units from the PO itself, but SmartFormat joins them with spaces.
+var _japanese_duration := RegEx.create_from_string(
+    "^[0-9][0-9.,]*(?:週間|週|日|時間|分|ミリ秒|秒)(?: [0-9][0-9.,]*(?:週間|週|日|時間|分|ミリ秒|秒))*(?:未満)?$"
+)
 var _embedded_duration := RegEx.create_from_string(
-    "(?<![A-Za-z0-9.])(?:less than 1 second|>999d|[0-9]+(?:\\.[0-9]+)? (?:day|hour|minute|second)s?"
-    + "(?: [0-9]+ (?:day|hour|minute|second)s?)*|[0-9]+[dhms](?: [0-9]+[dhms])*)(?![A-Za-z0-9])"
+    "(?<![A-Za-z0-9.])(?:less than 1(?: (?:day|hour|minute|second)|[dhms])|>999d|[0-9]+(?:\\.[0-9]+)? (?:day|hour|minute|second)s?"
+    + "(?: [0-9]+ (?:day|hour|minute|second)s?)*|[0-9]+[dhms](?: [0-9]+[dhms])*"
+    + "|[0-9]+(?:週間|週|日|時間|分|ミリ秒|秒)(?: [0-9]+(?:週間|週|日|時間|分|ミリ秒|秒))+)(?![A-Za-z0-9])"
 )
 
 
@@ -295,14 +308,15 @@ func _untrack_level_spin_box(spin_box: SpinBox) -> void:
 func _update_level_spin_box(spin_box: SpinBox, japanese: bool) -> void:
     var applied := _level_spin_boxes[spin_box]
     if japanese:
-        if spin_box.prefix == LEVEL_PREFIX:
-            var localized := str(TranslationServer.translate(LEVEL_PREFIX))
-            if localized != LEVEL_PREFIX:
-                spin_box.prefix = localized
+        if spin_box.format == LEVEL_FORMAT:
+            var label_format := str(TranslationServer.translate(LEVEL_LABEL_FORMAT))
+            if label_format != LEVEL_LABEL_FORMAT and label_format.count("{0:n0}") == 1 and not label_format.contains("%"):
+                var localized := label_format.replace("{0:n0}", "%d")
+                spin_box.format = localized
                 _level_spin_boxes[spin_box] = localized
     elif not applied.is_empty():
-        if spin_box.prefix == applied:
-            spin_box.prefix = LEVEL_PREFIX
+        if spin_box.format == applied:
+            spin_box.format = LEVEL_FORMAT
         _level_spin_boxes[spin_box] = ""
 
 
@@ -460,8 +474,12 @@ func _get_duration(text: String, format: String, field: String) -> String:
 
 
 func _translate_duration(duration: String, abbreviated := true) -> String:
-    if duration == "less than 1 second":
-        return "1秒未満"
+    if _japanese_duration.search(duration) != null:
+        return duration.replace(" ", "")
+    # The game shows times under the smallest unit as "less than 1m" or "less than 1 second".
+    if duration.begins_with(LESS_THAN):
+        var limit := _translate_duration(duration.trim_prefix(LESS_THAN), abbreviated)
+        return "" if limit.is_empty() else limit + "未満"
     if abbreviated and _short_duration.search(duration) != null:
         var result := ""
         for part in duration.split(" ", false):

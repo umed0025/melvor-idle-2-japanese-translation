@@ -47,8 +47,9 @@ var _treats: Dictionary[Label, Dictionary] = {}
 var _details: Dictionary[RichTextLabel, Dictionary] = {}
 var _items: Dictionary
 var _timer: Timer
-var _xp_total_pattern := RegEx.create_from_string("^\\s*(?:牧畜スキルXP \\+([0-9,]+)|\\+([0-9,]+) Ranching Skill XP)")
-var _xp_row_pattern := RegEx.create_from_string("^\\s+([A-Za-z][A-Za-z ]*): ([0-9,]+)")
+# The Japanese PO puts U+00A0 after icons, and \s matches only ASCII spaces here.
+var _xp_total_pattern := RegEx.create_from_string("^[\\s\\x{00A0}]*(?:牧畜スキルXP \\+([0-9,]+)|\\+([0-9,]+) Ranching Skill XP)")
+var _xp_row_pattern := RegEx.create_from_string("^[\\s\\x{00A0}]+([A-Za-z][A-Za-z ]*): ([0-9,]+)")
 var _detail_row_pattern := RegEx.create_from_string("^  (.+?) x ([0-9][0-9,]*)(?: \\(\\+(-?[0-9][0-9,]*%)\\))?(?=  |$)")
 
 

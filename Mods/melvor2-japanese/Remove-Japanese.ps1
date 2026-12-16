@@ -38,6 +38,8 @@ if (Test-Path -LiteralPath $config) {
 }
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
 $marker = '(?ms)^; BEGIN codex-melvor-ja\r?\n.*?^; END codex-melvor-ja\r?\n?'
+$icuData = Join-Path $GameDirectory 'icudt_godot.dat'
+$icuDataHash = ''
 if (Test-Path -LiteralPath $config) {
     $original = [IO.File]::ReadAllText($config, $utf8)
     $blocks = [regex]::Matches($original, $marker)
@@ -45,6 +47,18 @@ if (Test-Path -LiteralPath $config) {
     if ($blocks.Count -gt 1 -or $remaining -match '(?m)^; (BEGIN|END) codex-melvor-ja') {
         throw "Invalid Japanese patch markers. See README-Japanese.md in the ZIP: $config"
     }
+    if ($blocks.Count -eq 1) {
+        $icuDataHash = [regex]::Match($blocks[0].Value, '(?m)^icu_data_sha256="([0-9a-f]{64})"').Groups[1].Value
+    }
+}
+# The line break data must sit next to Melvor2.exe. Delete it only when it is the file this patch installed.
+if ($icuDataHash -and (Test-Path -LiteralPath $icuData)) {
+    $file = Get-Item -LiteralPath $icuData -Force
+    if ($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "Unexpected line break data file or link: $icuData"
+    }
+}
+if (Test-Path -LiteralPath $config) {
     if ($blocks.Count -eq 1) {
         if (-not [string]::IsNullOrWhiteSpace($remaining)) {
             [IO.File]::WriteAllText($config, $remaining, $utf8)
@@ -59,5 +73,12 @@ if (Test-Path -LiteralPath $patchDirectory) {
         Remove-Item -LiteralPath $file.FullName -Force
     }
     [IO.Directory]::Delete($resolvedPatch)
+}
+if ($icuDataHash -and (Test-Path -LiteralPath $icuData)) {
+    if ((Get-FileHash -LiteralPath $icuData -Algorithm SHA256).Hash -ieq $icuDataHash) {
+        Remove-Item -LiteralPath $icuData -Force
+    } else {
+        Write-Output "Kept icudt_godot.dat because it differs from the file this patch installed."
+    }
 }
 Write-Output 'Japanese patch removed. You can delete Remove-Japanese.cmd.'

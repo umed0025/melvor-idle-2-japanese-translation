@@ -14,14 +14,19 @@ const SYNOPSIS := ^"SelectedQuestInfoContainer/VBoxContainer2/VBoxContainer/Ques
 const QUEST_NAME := ^"SelectedQuestInfoContainer/VBoxContainer2/HBoxContainer/VBoxContainer/QuestName"
 const DIALOGUE_BODY := ^"MarginContainer/PanelContainer/HBoxContainer/VBoxContainer/Dialogue"
 const SYSTEM_DIALOGUE := QUEST_DIR + "system_dialogue_container.tscn"
+# The quest screen and the quest tooltip both show the step description in this scene.
+const STEP_TASK := QUEST_DIR + "quest_step_task_view.tscn"
+const STEP_DESCRIPTION := ^"TasksPanelContainer/VBoxContainer/TaskUnlockedContainer/HBoxContainer/TaskTitle"
+const PLAYER_DIALOGUE := QUEST_DIR + "player_dialogue_container.tscn"
 const DIALOGUE_PATHS := {
     QUEST_DIR + "npc_dialogue_container.tscn": DIALOGUE_BODY,
-    QUEST_DIR + "player_dialogue_container.tscn": DIALOGUE_BODY,
+    PLAYER_DIALOGUE: DIALOGUE_BODY,
     SYSTEM_DIALOGUE: ^"PanelContainer/TextLabel",
 }
 const INDEX_FILE := "QuestTextIndex.json"
 
 class Synopsis:
+    # Null for a step description, which is matched against every step template.
     var title: Label
     var original := ""
     var written := ""
@@ -32,8 +37,10 @@ class RichText:
 
 var _synopses: Dictionary[Label, Synopsis] = {}
 var _wrap_modes: Dictionary[Control, int] = {}
+var _player_alignments: Dictionary[RichTextLabel, int] = {}
 var _rich_texts: Dictionary[RichTextLabel, RichText] = {}
 var _templates: Dictionary = {}
+var _step_templates: Array[Array] = []
 var _condition_sources: Dictionary[String, String] = {}
 var _backstory_sources: Dictionary[String, String] = {}
 var _index_loader := Thread.new()
@@ -60,7 +67,7 @@ func _node_added(node: Node) -> void:
     var scene := node.scene_file_path
     if scene == LOADING_SCREEN and not _index_requested:
         _watch_loading_screen.call_deferred(node.get_instance_id())
-    elif scene == SELECTED_QUEST or scene == NPC_POPUP or DIALOGUE_PATHS.has(scene):
+    elif scene == SELECTED_QUEST or scene == STEP_TASK or scene == NPC_POPUP or DIALOGUE_PATHS.has(scene):
         _register.call_deferred(node.get_instance_id(), scene)
     elif node is RichTextLabel and _is_custom_condition(node):
         _register.call_deferred(node.get_instance_id(), CONDITIONS_VIEW)
@@ -122,6 +129,15 @@ func _register(id: int, scene: String) -> void:
         synopsis.title = title
         _synopses[label] = synopsis
         body = label
+    elif scene == STEP_TASK:
+        if node is not VBoxContainer:
+            return
+        # The game replaces the name tags before the label translates the text, so the translation lookup fails.
+        var label := node.get_node_or_null(STEP_DESCRIPTION) as Label
+        if label == null:
+            return
+        _synopses[label] = Synopsis.new()
+        body = label
     elif scene == NPC_POPUP or scene == CONDITIONS_VIEW:
         if scene == NPC_POPUP and node is not PanelContainer:
             return
@@ -139,7 +155,10 @@ func _register(id: int, scene: String) -> void:
                 return
         elif node is not HBoxContainer:
             return
-        body = node.get_node_or_null(DIALOGUE_PATHS[scene]) as RichTextLabel
+        var dialogue := node.get_node_or_null(DIALOGUE_PATHS[scene]) as RichTextLabel
+        if dialogue != null and scene == PLAYER_DIALOGUE:
+            _player_alignments[dialogue] = dialogue.horizontal_alignment
+        body = dialogue
     if body == null:
         return
     _wrap_modes[body] = body.get("autowrap_mode")
@@ -160,6 +179,7 @@ func _unregister(body: Control) -> void:
         _synopses.erase(body)
     elif body is RichTextLabel:
         _rich_texts.erase(body)
+        _player_alignments.erase(body as RichTextLabel)
     _wrap_modes.erase(body)
     if _wrap_modes.is_empty() and is_instance_valid(_timer):
         _timer.stop()
@@ -187,6 +207,8 @@ func _refresh_control(body: Control, japanese: bool) -> void:
     var label := body as Label
     if label == null:
         var text := body as RichTextLabel
+        if _player_alignments.has(text):
+            _refresh_player_alignment(text, japanese)
         if _rich_texts.has(text):
             _refresh_rich_text(text, _rich_texts[text], japanese)
         return
@@ -204,17 +226,35 @@ func _refresh_control(body: Control, japanese: bool) -> void:
         return
     var localized := str(TranslationServer.translate(synopsis.original))
     if localized == synopsis.original:
-        localized = _translate_template(synopsis.title.text, synopsis.original)
+        localized = _translate_step(synopsis.original) if synopsis.title == null else _translate_template(synopsis.title.text, synopsis.original)
     if localized != synopsis.original:
         label.text = localized
         synopsis.written = localized
 
 
+# The game right-aligns the player's lines, counting lines before the label has a width, so wrapped Japanese
+# lines stay right-aligned with a ragged left edge.
+func _refresh_player_alignment(label: RichTextLabel, japanese: bool) -> void:
+    var alignment: int = HORIZONTAL_ALIGNMENT_LEFT if japanese else _player_alignments[label]
+    if label.horizontal_alignment != alignment:
+        label.horizontal_alignment = alignment
+
+
 func _translate_template(title: String, source: String) -> String:
     _prepare_index()
-    if not _templates.has(title):
-        return source
-    var entry: Array = _templates[title]
+    return _apply_template(_templates[title], source) if _templates.has(title) else source
+
+
+func _translate_step(source: String) -> String:
+    _prepare_index()
+    for entry in _step_templates:
+        var localized := _apply_template(entry, source)
+        if localized != source:
+            return localized
+    return source
+
+
+func _apply_template(entry: Array, source: String) -> String:
     var match_result: RegExMatch = entry[1].search(source)
     if match_result == null:
         return source
@@ -287,10 +327,16 @@ func _prepare_index() -> void:
     for condition: String in index["conditions"]:
         _condition_sources[_condition_tags.sub(condition, "", true)] = condition
     for title: String in index["templates"]:
-        _register_template(title, index["templates"][title])
+        var entry := _template_entry(index["templates"][title])
+        if not entry.is_empty():
+            _templates[title] = entry
+    for step: String in index.get("steps", []):
+        var entry := _template_entry(step)
+        if not entry.is_empty():
+            _step_templates.append(entry)
 
 
-func _register_template(title: String, description: String) -> void:
+func _template_entry(description: String) -> Array:
     var pattern := "(?s)\\A"
     var names: Array[String] = []
     var offset := 0
@@ -300,8 +346,7 @@ func _register_template(title: String, description: String) -> void:
         offset = token.get_end()
     pattern += _literal(description.substr(offset)) + "\\z"
     var regex := RegEx.create_from_string(pattern)
-    if regex != null:
-        _templates[title] = [description, regex, names]
+    return [description, regex, names] if regex != null else []
 
 
 func _literal(text: String) -> String:

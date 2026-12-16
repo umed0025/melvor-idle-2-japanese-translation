@@ -4,6 +4,9 @@ const ASTROLOGY_INFO := "HBoxContainer/ConstellationInfoContainer/PanelContainer
 const FIREMAKING_BUTTON := "MainContainer/BottomContainer/ButtonContainer/PanelContainer/HBoxContainer/"
 const HERBLORE_BOTTLING := "MarginContainer/PanelContainer/MarginContainer/CreatingRecipeContainer/VBoxContainer/ScrollContainer/VBoxContainer2/VBoxContainer/BottlingIntervalContainer/"
 const SLAYER_TASK := "VBoxContainer/UnlockedContainer/VBoxContainer/MarginContainer/TaskInfoContainer/HBoxContainer/CurrentTaskContainer/"
+const LABELS := {
+    "res://Entities/Herblore/herblore_selected_recipe_container.tscn": ^"MarginContainer/PanelContainer/SelectedContainer/VBoxContainer2/ScrollContainer/VBoxContainer/VBoxContainer/HBoxContainer3/VBoxContainer/VBoxContainer/HBoxContainer/RecipeName",
+}
 const FORMATS := {
     "res://Components/ArtisanAction/sacrificial_anvil_description.tscn": {
         "MainContainer/BonusSaleValueInfo/BonusSaleValueLabel": "Gain {0:F1}x item sale value",
@@ -56,3 +59,7 @@ const FORMATS := {
 
 func _formats_for_scene(scene: String) -> Dictionary:
     return FORMATS.get(scene, {})
+
+
+func _name_label_for_scene(scene: String) -> NodePath:
+    return LABELS.get(scene, ^"")

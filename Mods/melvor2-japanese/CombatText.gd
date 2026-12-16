@@ -38,9 +38,7 @@ var _area_hints: Dictionary[Control, bool] = {}
 
 func _on_node_added(node: Node) -> void:
     super._on_node_added(node)
-    if LABELS.has(node.scene_file_path):
-        _enable_translation.call_deferred(node.get_instance_id())
-    elif node.scene_file_path == COMBAT_VIEW:
+    if node.scene_file_path == COMBAT_VIEW:
         _register_area_hint.call_deferred(node.get_instance_id())
 
 
@@ -73,14 +71,9 @@ func _update_area_hint(hint: Control) -> void:
     hint.call("SetInstructions", text)
 
 
-func _enable_translation(id: int) -> void:
-    var scene := instance_from_id(id) as Control
-    if scene == null or not scene.is_inside_tree():
-        return
-    var label := scene.get_node_or_null(LABELS[scene.scene_file_path]) as Label
-    if label != null and label.auto_translate_mode == Node.AUTO_TRANSLATE_MODE_DISABLED:
-        label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
-
-
 func _formats_for_scene(scene: String) -> Dictionary:
     return FORMATS.get(scene, {})
+
+
+func _name_label_for_scene(scene: String) -> NodePath:
+    return LABELS.get(scene, ^"")

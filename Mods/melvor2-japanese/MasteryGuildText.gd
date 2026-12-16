@@ -6,6 +6,13 @@ const CATEGORY_BUTTON := "res://Components/MasteryGuild/mastery_guild_category_b
 const CATEGORY_FORMATS := {
     "UnlockedContainer/HBoxContainer/VBoxContainer/PointsPerCompletionLabel": "+{0:N0} Points per completion",
 }
+# 本体のシーンで見出しの自動翻訳が無効になっている。
+const TITLES := {
+    "res://Components/MasteryGuild/mastery_guild_category_select.tscn":
+        ^"MarginContainer/Control3/PanelContainer2/MarginContainer/Title",
+    "res://Components/MasteryGuild/mastery_guild_menu.tscn":
+        ^"HBoxContainer/SelectGuildContainer/MarginContainer/Control3/PanelContainer2/MarginContainer/Title",
+}
 const DESCRIPTION := ^"CustomDescription"
 const INDEX_FILE := "MasteryGuildTextIndex.json"
 const DESCRIPTION_COLOR := "[color=#E9DFC1]"
@@ -30,6 +37,10 @@ func _on_node_added(node: Node) -> void:
 
 func _formats_for_scene(scene: String) -> Dictionary:
     return CATEGORY_FORMATS if scene == CATEGORY_BUTTON else {}
+
+
+func _name_label_for_scene(scene: String) -> NodePath:
+    return TITLES.get(scene, ^"")
 
 
 func _register_description(id: int) -> void:

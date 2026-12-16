@@ -27,8 +27,21 @@ func _notification(what: int) -> void:
 
 
 func _on_node_added(node: Node) -> void:
-    if not node.scene_file_path.is_empty() and not _formats_for_scene(node.scene_file_path).is_empty():
+    if node.scene_file_path.is_empty():
+        return
+    if not _formats_for_scene(node.scene_file_path).is_empty():
         _register.call_deferred(node.get_instance_id())
+    if not _name_label_for_scene(node.scene_file_path).is_empty():
+        _enable_translation.call_deferred(node.get_instance_id())
+
+
+func _enable_translation(id: int) -> void:
+    var scene := instance_from_id(id) as Control
+    if scene == null or not scene.is_inside_tree():
+        return
+    var label := scene.get_node_or_null(_name_label_for_scene(scene.scene_file_path)) as Label
+    if label != null and label.auto_translate_mode == Node.AUTO_TRANSLATE_MODE_DISABLED:
+        label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
 
 
 func _register(id: int) -> void:
@@ -72,3 +85,7 @@ func _format_property() -> StringName:
 
 func _formats_for_scene(_scene: String) -> Dictionary:
     return {}
+
+
+func _name_label_for_scene(_scene: String) -> NodePath:
+    return ^""
