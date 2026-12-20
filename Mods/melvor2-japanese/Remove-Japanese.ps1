@@ -39,7 +39,8 @@ if (Test-Path -LiteralPath $config) {
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
 $marker = '(?ms)^; BEGIN codex-melvor-ja\r?\n.*?^; END codex-melvor-ja\r?\n?'
 $icuData = Join-Path $GameDirectory 'icudt_godot.dat'
-$icuDataHash = ''
+# Line break data that patches up to buildid 27435141 put next to Melvor2.exe. The game now ships its own copy inside the PCK.
+$icuDataHash = 'ad26c9eaa11dc41a225407fd5b9e5ea6c94c3b3ac0d4162ada6f5aef9e55a84f'
 if (Test-Path -LiteralPath $config) {
     $original = [IO.File]::ReadAllText($config, $utf8)
     $blocks = [regex]::Matches($original, $marker)
@@ -47,12 +48,9 @@ if (Test-Path -LiteralPath $config) {
     if ($blocks.Count -gt 1 -or $remaining -match '(?m)^; (BEGIN|END) codex-melvor-ja') {
         throw "Invalid Japanese patch markers. See README-Japanese.md in the ZIP: $config"
     }
-    if ($blocks.Count -eq 1) {
-        $icuDataHash = [regex]::Match($blocks[0].Value, '(?m)^icu_data_sha256="([0-9a-f]{64})"').Groups[1].Value
-    }
 }
-# The line break data must sit next to Melvor2.exe. Delete it only when it is the file this patch installed.
-if ($icuDataHash -and (Test-Path -LiteralPath $icuData)) {
+# Delete the line break data only when it is the file an earlier patch installed.
+if (Test-Path -LiteralPath $icuData) {
     $file = Get-Item -LiteralPath $icuData -Force
     if ($file.PSIsContainer -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
         throw "Unexpected line break data file or link: $icuData"
@@ -74,11 +72,11 @@ if (Test-Path -LiteralPath $patchDirectory) {
     }
     [IO.Directory]::Delete($resolvedPatch)
 }
-if ($icuDataHash -and (Test-Path -LiteralPath $icuData)) {
+if (Test-Path -LiteralPath $icuData) {
     if ((Get-FileHash -LiteralPath $icuData -Algorithm SHA256).Hash -ieq $icuDataHash) {
         Remove-Item -LiteralPath $icuData -Force
     } else {
-        Write-Output "Kept icudt_godot.dat because it differs from the file this patch installed."
+        Write-Output "Kept icudt_godot.dat because it differs from the file earlier patches installed."
     }
 }
 Write-Output 'Japanese patch removed. You can delete Remove-Japanese.cmd.'

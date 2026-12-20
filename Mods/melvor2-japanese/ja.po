@@ -1,7 +1,7 @@
 # Melvor Idle 2 日本語訳: メニュー・設定・共通操作・ガイド
 msgid ""
 msgstr ""
-"Project-Id-Version: Melvor Idle 2 v0.11.9-alpha.1 build 27435141\n"
+"Project-Id-Version: Melvor Idle 2 v0.11.9-alpha.6 build 27492932\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -632,8 +632,8 @@ msgstr "狩猟の捕獲間隔 {Value:+0.##%;-#.##%}"
 msgid "{Value:+0.##%;-#.##%} Output Doubling chance in {LocalContext.Component.Entity.DisplayName} for {LocalContext.Subcategory.DisplayName} only"
 msgstr "{LocalContext.Component.Entity.DisplayName}で{LocalContext.Subcategory.DisplayName}の産出量だけが2倍になる確率 {Value:+0.##%;-#.##%}"
 
-msgid "{Value:+0.##%;-#.##%} product doubling chance for {LocalContext.Animal.DisplayName.Plural} in {LocalContext.Component.Entity.DisplayName}"
-msgstr "{LocalContext.Component.Entity.DisplayName}で{LocalContext.Animal.DisplayName.Plural}の産出量が2倍になる確率 {Value:+0.##%;-#.##%}"
+msgid "{Value:+0.##%;-#.##%} product doubling chance for {LocalContext.Animal.DisplayName.PluralText} in {LocalContext.Component.Entity.DisplayName}"
+msgstr "{LocalContext.Component.Entity.DisplayName}で{LocalContext.Animal.DisplayName.PluralText}の産出量が2倍になる確率 {Value:+0.##%;-#.##%}"
 
 msgid "{Value:0%} {Value:cond:<0?Decreased|>=0?Increased} Common Loot chance in Thieving"
 msgstr "盗みで一般の戦利品を得る確率 {Value:0%} {Value:cond:<0?低下|>=0?上昇}"
@@ -33333,6 +33333,9 @@ msgstr "焚き火に丸太を追加"
 msgid "Burning Logs is 5x more effective than manually adding."
 msgstr "丸太を燃やすと、手動で追加する場合の5倍の効果があります。"
 
+msgid "%d Logs"
+msgstr "丸太%d本"
+
 msgid "Breakdown"
 msgstr "内訳"
 
@@ -35385,6 +35388,9 @@ msgstr "／時"
 msgid "Your total Bank Value change per hour"
 msgstr "銀行内の総額の1時間あたりの変動"
 
+msgid "Level %d"
+msgstr "レベル%d"
+
 msgid "Level {0:n0}"
 msgstr "レベル{0:n0}"
 
@@ -35803,6 +35809,9 @@ msgstr "攻撃反射"
 
 msgid "Light"
 msgstr "明かり"
+
+msgid "YOU DIED"
+msgstr "死亡しました"
 
 msgid "Luck was on your side today.\nDespite your defeat, all your items remain safe."
 msgstr "今日は運がよかったようです。\n敗北しましたが、アイテムはすべて無事です。"
@@ -37830,6 +37839,24 @@ msgstr "罠"
 
 msgid "Achieve [b]Level {Level:N0}[/b] for at least [b]{Count}[/b] Techniques in Agility"
 msgstr "敏捷性で[b]{Count}[/b]種類以上の技術を[b]レベル{Level:N0}[/b]にする"
+
+msgid "Attempting"
+msgstr "挑戦中"
+
+msgid "Success"
+msgstr "成功"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Yeeted"
+msgstr "吹き飛ばされた"
+
+msgid "Skipped"
+msgstr "スキップ"
+
+msgid "Status: No idea I think it broke"
+msgstr "状態：不明（壊れたかも）"
 
 msgid "Create [b]{MaxCount:N0}[/b] Shortcut in Agility"
 msgstr "敏捷性で近道を作る（[b]{MaxCount:N0}[/b]か所）"
@@ -40889,8 +40916,8 @@ msgstr "クラウドアカウントにメールアドレスが登録されてい
 msgid "Attach an email now?"
 msgstr "今すぐメールアドレスを登録しますか？"
 
-msgid "Also subscribe to our newsletter"
-msgstr "ニュースレターも購読する"
+msgid "View Privacy Policy"
+msgstr "プライバシーポリシーを表示"
 
 msgid "Skip Step"
 msgstr "この手順をスキップ"
@@ -40906,9 +40933,6 @@ msgstr "[b]（任意）[/b]"
 
 msgid "Email me news, updates and offers from Games by Malcs and Jagex about Melvor Idle 2: A RuneScape Adventure and their other games, as per the Privacy Policy."
 msgstr "プライバシーポリシーに従い、Games by MalcsとJagexから『Melvor Idle 2: A RuneScape Adventure』や両社のほかのゲームに関するニュース、アップデート情報、お得な情報をメールで受け取ります。"
-
-msgid "View Privacy Policy"
-msgstr "プライバシーポリシーを表示"
 
 msgid "You can unsubscribe at any time from the in-game settings or from the unsubscribe link inside emails you receive."
 msgstr "ゲーム内の設定または受信したメールの配信停止リンクから、いつでも購読を解除できます。"
@@ -41032,17 +41056,47 @@ msgstr "{0}ミリ秒"
 msgid "less than {0}"
 msgstr "{0}未満"
 
-msgid "X"
-msgstr "X"
+msgid "Choose Category"
+msgstr "カテゴリを選択"
 
-msgid "Login failed."
-msgstr "ログインに失敗しました。"
+msgid "Valid Set Items:"
+msgstr "セットの対象アイテム："
+
+msgid "Rare Events"
+msgstr "希少イベント"
+
+msgid "Show Star Minimaps"
+msgstr "星のミニマップを表示"
 
 msgid "Task Categories"
 msgstr "課題カテゴリ"
 
 msgid "Select Guild"
 msgstr "ギルドを選択"
+
+msgid "In the Main Menu"
+msgstr "メインメニュー"
+
+msgid "In the Data Editor"
+msgstr "データエディター"
+
+msgid "Currently Bank Standing"
+msgstr "銀行の前で待機中"
+
+msgid "{#Entity_%active_entity%} - Level %entity_level%"
+msgstr "{#Entity_%active_entity%} - レベル%entity_level%"
+
+msgid "{#Entity_%active_entity%} - {#Action_%action_description%}"
+msgstr "{#Entity_%active_entity%} - {#Action_%action_description%}"
+
+msgid "{#Entity_%active_entity%} - {#Action_%action_description%} - Level %entity_level%"
+msgstr "{#Entity_%active_entity%} - {#Action_%action_description%} - レベル%entity_level%"
+
+msgid "X"
+msgstr "X"
+
+msgid "Login failed."
+msgstr "ログインに失敗しました。"
 
 msgid "Trigger Instant Cut on [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] Trees/Bushes"
 msgstr "木や茂みを一撃で伐採 （[b][color=#{ProgressColor}]{Current:N0}/{Max:N0}[/color][/b]回）"
@@ -41091,12 +41145,6 @@ msgstr "メジャー"
 
 msgid "Minor"
 msgstr "マイナー"
-
-msgid "Valid Set Items:"
-msgstr "セットの対象アイテム："
-
-msgid "Show Star Minimaps"
-msgstr "星のミニマップを表示"
 
 msgid "3 disabled"
 msgstr "3件無効"
