@@ -215,7 +215,7 @@ func _render_grants(label: RichTextLabel, data: Dictionary, japanese: bool) -> v
     for row: Array in data.rows:
         var singular: String = ANIMALS[row[0]]
         var icon := ANIMAL_ICONS + singular.replace(" ", "") + "Adult.png"
-        var name := str(TranslationServer.translate_plural(singular, row[0], 2, &"PluralName")) if japanese else str(row[0])
+        var name := str(TranslationServer.translate_plural(singular, row[0], 2, &"RanchingAnimal")) if japanese else str(row[0])
         var line := XP_SINGLE.replace("{0}", icon).replace("{1}", name).replace("{2:N0}", row[1])
         _append_row(label, line)
 

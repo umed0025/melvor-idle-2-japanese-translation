@@ -1,7 +1,7 @@
 # Melvor Idle 2 日本語訳: メニュー・設定・共通操作・ガイド
 msgid ""
 msgstr ""
-"Project-Id-Version: Melvor Idle 2 v0.11.9-alpha.6 build 27492932\n"
+"Project-Id-Version: Melvor Idle 2 v0.11.9-alpha.7 build 27559172\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -29267,109 +29267,121 @@ msgstr "サイドクエスト"
 msgid "Other Quests"
 msgstr "その他のクエスト"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
+msgid "Chicken"
+msgid_plural "Chickens"
+msgstr[0] "ニワトリ"
+msgstr[1] "ニワトリ"
+
+msgctxt "RanchingAnimal"
 msgid "Sheep"
 msgid_plural "Sheep"
 msgstr[0] "羊"
 msgstr[1] "羊"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Cow"
 msgid_plural "Cows"
 msgstr[0] "牛"
 msgstr[1] "牛"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Pig"
 msgid_plural "Pigs"
 msgstr[0] "ブタ"
 msgstr[1] "ブタ"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Bee"
 msgid_plural "Bees"
 msgstr[0] "ハチ"
 msgstr[1] "ハチ"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Silkworm"
 msgid_plural "Silkworms"
 msgstr[0] "カイコ"
 msgstr[1] "カイコ"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
+msgid "Mealworm"
+msgid_plural "Mealworms"
+msgstr[0] "ミールワーム"
+msgstr[1] "ミールワーム"
+
+msgctxt "RanchingAnimal"
 msgid "Elk"
 msgid_plural "Elk"
 msgstr[0] "エルク"
 msgstr[1] "エルク"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Wolf"
 msgid_plural "Wolves"
 msgstr[0] "オオカミ"
 msgstr[1] "オオカミ"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Green Dragon"
 msgid_plural "Green Dragons"
 msgstr[0] "グリーンドラゴン"
 msgstr[1] "グリーンドラゴン"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Blue Dragon"
 msgid_plural "Blue Dragons"
 msgstr[0] "ブルードラゴン"
 msgstr[1] "ブルードラゴン"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Red Dragon"
 msgid_plural "Red Dragons"
 msgstr[0] "レッドドラゴン"
 msgstr[1] "レッドドラゴン"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Black Dragon"
 msgid_plural "Black Dragons"
 msgstr[0] "ブラックドラゴン"
 msgstr[1] "ブラックドラゴン"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Caribou"
 msgid_plural "Caribou"
 msgstr[0] "カリブー"
 msgstr[1] "カリブー"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Topaz Golem"
 msgid_plural "Topaz Golems"
 msgstr[0] "トパーズのゴーレム"
 msgstr[1] "トパーズのゴーレム"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Sapphire Golem"
 msgid_plural "Sapphire Golems"
 msgstr[0] "サファイアのゴーレム"
 msgstr[1] "サファイアのゴーレム"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Ruby Golem"
 msgid_plural "Ruby Golems"
 msgstr[0] "ルビーのゴーレム"
 msgstr[1] "ルビーのゴーレム"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Emerald Golem"
 msgid_plural "Emerald Golems"
 msgstr[0] "エメラルドのゴーレム"
 msgstr[1] "エメラルドのゴーレム"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Diamond Golem"
 msgid_plural "Diamond Golems"
 msgstr[0] "ダイヤモンドのゴーレム"
 msgstr[1] "ダイヤモンドのゴーレム"
 
-msgctxt "PluralName"
+msgctxt "RanchingAnimal"
 msgid "Jadestone Golem"
 msgid_plural "Jadestone Golems"
 msgstr[0] "ジェイドストーンのゴーレム"
@@ -32009,9 +32021,11 @@ msgstr "日没"
 msgid "Night"
 msgstr "夜"
 
+msgctxt "Weather"
 msgid "Clear"
-msgstr "クリア"
+msgstr "晴れ"
 
+msgctxt "Weather"
 msgid "Rain"
 msgstr "雨"
 
@@ -33232,6 +33246,9 @@ msgstr "再生回数"
 
 msgid "The amount of times this product can regrow before disappearing."
 msgstr "この作物がなくなるまでに再生できる回数。"
+
+msgid "Clear"
+msgstr "クリア"
 
 msgid "This can be regrown before disappearing"
 msgstr "この作物は枯れるまで再生します"
@@ -36621,9 +36638,10 @@ msgid "[b]{EntityName}[/b] is Active"
 msgstr "[b]{EntityName}[/b]が進行中"
 
 msgid "Own [img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]"
-msgid_plural "Own [img height=1.25em]{ItemIcon}[/img] [b]{Current} / {Max} {ItemName}[/b]"
-msgstr[0] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を所持"
-msgstr[1] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を所持 （{Current}/{Max}個）"
+msgstr "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を所持"
+
+msgid "Own [img height=1.25em]{ItemIcon}[/img] [b]{Current} / {Max} {ItemName}[/b]"
+msgstr "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を所持 （{Current}/{Max}個）"
 
 msgid "Have [img height=1.25em]{CurrencyIcon}[/img] [b]{Current} / {Max} {CurrencyName}[/b] remaining"
 msgstr "残り：[img height=1.25em]{CurrencyIcon}[/img] [b]{Current}/{Max} {CurrencyName}[/b]"
@@ -37318,8 +37336,11 @@ msgid "Create {0:F0} / {1:F1} recipes in {2.Entity.DisplayName}"
 msgstr "{2.Entity.DisplayName}でレシピを制作 {0:F0}/{1:F1}件"
 
 msgid "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b] is equipped"
+msgstr "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を装備中"
+
+msgid "[img height=1.25em]{ItemIcon}[/img] [b]{Current} / {Max} {ItemName}[/b] is equipped"
 msgid_plural "[img height=1.25em]{ItemIcon}[/img] [b]{Current} / {Max} {ItemName}[/b] are equipped"
-msgstr[0] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を装備中"
+msgstr[0] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を装備中 （{Current}/{Max}個）"
 msgstr[1] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]を装備中 （{Current}/{Max}個）"
 
 msgid "No weapon is equipped"
@@ -37584,8 +37605,11 @@ msgid "Activated"
 msgstr "発動中"
 
 msgid "[img height=1.25em]{EntityIcon}[/img] Purchase [b]{CategoryName} -> {PurchaseName}[/b] in the Shop"
+msgstr "[img height=1.25em]{EntityIcon}[/img] ショップで[b]{CategoryName} → {PurchaseName}[/b]を購入"
+
+msgid "[img height=1.25em]{EntityIcon}[/img] Purchase [b]{CategoryName} -> {PurchaseName} {Current} / {Max}[/b] time in the Shop"
 msgid_plural "[img height=1.25em]{EntityIcon}[/img] Purchase [b]{CategoryName} -> {PurchaseName} {Current} / {Max}[/b] times in the Shop"
-msgstr[0] "[img height=1.25em]{EntityIcon}[/img] ショップで[b]{CategoryName} → {PurchaseName}[/b]を購入"
+msgstr[0] "[img height=1.25em]{EntityIcon}[/img] ショップで[b]{CategoryName} → {PurchaseName} （{Current}/{Max}回）[/b]を購入"
 msgstr[1] "[img height=1.25em]{EntityIcon}[/img] ショップで[b]{CategoryName} → {PurchaseName} （{Current}/{Max}回）[/b]を購入"
 
 msgid "[b]{CategoryName}[/b] Skill Completion [b]{Current:0.##%} / {Max:0.##%}[/b]"
@@ -37883,8 +37907,11 @@ msgid "Agility Courses completed in {0.Entity.DisplayName}"
 msgstr "{0.Entity.DisplayName}での敏捷性コース完走回数"
 
 msgid "Complete [b]{CourseName}[/b] once in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
+msgstr "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{CourseName}[/b]を一度完走"
+
+msgid "Complete [b]{CourseName} {Current:N0} / {Max:N0}[/b] time in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
 msgid_plural "Complete [b]{CourseName} {Current:N0} / {Max:N0}[/b] times in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
-msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{CourseName}[/b]を一度完走"
+msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{CourseName}[/b]を完走 （{Current:N0}/{Max:N0}回）"
 msgstr[1] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{CourseName}[/b]を完走 （{Current:N0}/{Max:N0}回）"
 
 msgid "Agility Courses Completed"
@@ -40107,8 +40134,11 @@ msgid "Failed actions in {0.Entity.DisplayName}"
 msgstr "{0.Entity.DisplayName}で失敗した行動の回数"
 
 msgid "Fail to steal from [b]{RecipeName}[/b] once in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
+msgstr "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むのに一度失敗"
+
+msgid "Fail to steal from [b]{RecipeName} {Current:N0} / {Max:N0}[/b] time in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
 msgid_plural "Fail to steal from [b]{RecipeName} {Current:N0} / {Max:N0}[/b] times in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
-msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むのに一度失敗"
+msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むのに失敗 （{Current:N0}/{Max:N0}回）"
 msgstr[1] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むのに失敗 （{Current:N0}/{Max:N0}回）"
 
 msgid "Successful Thieving Attempts"
@@ -40121,8 +40151,11 @@ msgid "Successful actions in {0.Entity.DisplayName}"
 msgstr "{0.Entity.DisplayName}で成功した行動の回数"
 
 msgid "Successfully steal from [b]{RecipeName}[/b] once in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
+msgstr "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むことに一度成功"
+
+msgid "Successfully steal from [b]{RecipeName} {Current:N0} / {Max:N0}[/b] time in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
 msgid_plural "Successfully steal from [b]{RecipeName} {Current:N0} / {Max:N0}[/b] times in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
-msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むことに一度成功"
+msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むことに成功 （{Current:N0}/{Max:N0}回）"
 msgstr[1] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から盗むことに成功 （{Current:N0}/{Max:N0}回）"
 
 msgid "Damage avoided in {0.Entity.DisplayName}"
@@ -40141,16 +40174,22 @@ msgid "Times stun avoided in {0.Entity.DisplayName}"
 msgstr "{0.Entity.DisplayName}でスタンを回避した回数"
 
 msgid "Avoid a stun by [b]{RecipeName}[/b] once in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
+msgstr "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]からのスタンを一度回避"
+
+msgid "Avoid a stun by [b]{RecipeName} {Current:N0} / {Max:N0}[/b] time in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
 msgid_plural "Avoid a stun by [b]{RecipeName} {Current:N0} / {Max:N0}[/b] times in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
-msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]からのスタンを一度回避"
+msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]からのスタンを回避 （{Current:N0}/{Max:N0}回）"
 msgstr[1] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]からのスタンを回避 （{Current:N0}/{Max:N0}回）"
 
 msgid "Times Stunned in {0.Entity.DisplayName}"
 msgstr "{0.Entity.DisplayName}でスタンした回数"
 
 msgid "Get stunned by [b]{RecipeName}[/b] once in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
+msgstr "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から一度スタンを受ける"
+
+msgid "Get stunned by [b]{RecipeName} {Current:N0} / {Max:N0}[/b] time in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
 msgid_plural "Get stunned by [b]{RecipeName} {Current:N0} / {Max:N0}[/b] times in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
-msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]から一度スタンを受ける"
+msgstr[0] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]からスタンを受ける （{Current:N0}/{Max:N0}回）"
 msgstr[1] "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[b]{RecipeName}[/b]からスタンを受ける （{Current:N0}/{Max:N0}回）"
 
 msgid "Time Spent Stunned"
@@ -40989,8 +41028,11 @@ msgid "Fighting in [color=#FFD16D]{AreaName}[/color]:"
 msgstr "[color=#FFD16D]{AreaName}[/color]で戦闘中："
 
 msgid "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b] is equipped to {EntityName} toolbelt"
+msgstr "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]が{EntityName}の道具ベルトに装備されている"
+
+msgid "[img height=1.25em]{ItemIcon}[/img] [b]{Current} / {Max} {ItemName}[/b] is equipped to {EntityName} toolbelt"
 msgid_plural "[img height=1.25em]{ItemIcon}[/img] [b]{Current} / {Max} {ItemName}[/b] are equipped to {EntityName} toolbelt"
-msgstr[0] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]が{EntityName}の道具ベルトに装備されている"
+msgstr[0] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]が{EntityName}の道具ベルトに装備されている （{Current}/{Max}個）"
 msgstr[1] "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b]が{EntityName}の道具ベルトに装備されている （{Current}/{Max}個）"
 
 msgid "[img height=1.25em]{ItemIcon}[/img] [b]{ItemName}[/b] is NOT equipped to {EntityName} toolbelt"
@@ -41092,11 +41134,32 @@ msgstr "{#Entity_%active_entity%} - {#Action_%action_description%}"
 msgid "{#Entity_%active_entity%} - {#Action_%action_description%} - Level %entity_level%"
 msgstr "{#Entity_%active_entity%} - {#Action_%action_description%} - レベル%entity_level%"
 
-msgid "X"
-msgstr "X"
+msgid "Getting account data..."
+msgstr "アカウント情報を取得中……"
 
-msgid "Login failed."
-msgstr "ログインに失敗しました。"
+msgid "{1.DisplayName} Power: [color=red][b]{0:N0}[/b][/color]"
+msgstr "{1.DisplayName}の威力：[color=red][b]{0:N0}[/b][/color]"
+
+msgid "{1.DisplayName} Power: [color=green][b]+{0:N0}[/b][/color]"
+msgstr "{1.DisplayName}の威力：[color=green][b]+{0:N0}[/b][/color]"
+
+msgid "{DamageType.DisplayName} Power: [color=red][b]{Value:N0}[/b][/color]"
+msgstr "{DamageType.DisplayName}の威力：[color=red][b]{Value:N0}[/b][/color]"
+
+msgid "{DamageType.DisplayName} Power: [color=green][b]+{Value:N0}[/b][/color]"
+msgstr "{DamageType.DisplayName}の威力：[color=green][b]+{Value:N0}[/b][/color]"
+
+msgid "{1.DisplayName} Protection: [color=red][b]{0:N0}[/b][/color]"
+msgstr "{1.DisplayName}の防護値：[color=red][b]{0:N0}[/b][/color]"
+
+msgid "{1.DisplayName} Protection: [color=green][b]+{0:N0}[/b][/color]"
+msgstr "{1.DisplayName}の防護値：[color=green][b]+{0:N0}[/b][/color]"
+
+msgid "{DamageType.DisplayName} Protection: [color=red][b]{Value:N0}[/b][/color]"
+msgstr "{DamageType.DisplayName}の防護値：[color=red][b]{Value:N0}[/b][/color]"
+
+msgid "{DamageType.DisplayName} Protection: [color=green][b]+{Value:N0}[/b][/color]"
+msgstr "{DamageType.DisplayName}の防護値：[color=green][b]+{Value:N0}[/b][/color]"
 
 msgid "Trigger Instant Cut on [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] Trees/Bushes"
 msgstr "木や茂みを一撃で伐採 （[b][color=#{ProgressColor}]{Current:N0}/{Max:N0}[/color][/b]回）"
@@ -41110,35 +41173,17 @@ msgstr "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で木や茂�
 msgid "Trigger Instant Cut on [b][color=#{ProgressColor}]{Current:N0} / {Max:N0}[/color][/b] [img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b] in [img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]"
 msgstr "[img height=1.25em]{EntityIcon}[/img] [b]{EntityName}[/b]で[img height=1.25em]{TreeIcon}[/img] [b]{TreeName}[/b]を一撃で伐採 （[b][color=#{ProgressColor}]{Current:N0}/{Max:N0}[/color][/b]回）"
 
-msgid "[b]{0} Mastery Guild[/b] [b][color=green]{1}[/color][/b] achieved."
-msgstr "[b]{0}の熟練ギルド[/b]で[b][color=green]{1}[/color][/b]に到達しました。"
-
 msgid "{0} Stopped"
 msgstr "{0}を停止"
 
-msgid "{1.DisplayName} Power: [color=red][b]{0:N0}[/b][/color]"
-msgstr "{1.DisplayName}の威力：[color=red][b]{0:N0}[/b][/color]"
+msgid "[b]{0} Mastery Guild[/b] [b][color=green]{1}[/color][/b] achieved."
+msgstr "[b]{0}の熟練ギルド[/b]で[b][color=green]{1}[/color][/b]に到達しました。"
 
-msgid "{DamageType.DisplayName} Power: [color=red][b]{Value:N0}[/b][/color]"
-msgstr "{DamageType.DisplayName}の威力：[color=red][b]{Value:N0}[/b][/color]"
+msgid "X"
+msgstr "X"
 
-msgid "{1.DisplayName} Power: [color=green][b]+{0:N0}[/b][/color]"
-msgstr "{1.DisplayName}の威力：[color=green][b]+{0:N0}[/b][/color]"
-
-msgid "{DamageType.DisplayName} Power: [color=green][b]+{Value:N0}[/b][/color]"
-msgstr "{DamageType.DisplayName}の威力：[color=green][b]+{Value:N0}[/b][/color]"
-
-msgid "{1.DisplayName} Protection: [color=red][b]{0:N0}[/b][/color]"
-msgstr "{1.DisplayName}の防護値：[color=red][b]{0:N0}[/b][/color]"
-
-msgid "{DamageType.DisplayName} Protection: [color=red][b]{Value:N0}[/b][/color]"
-msgstr "{DamageType.DisplayName}の防護値：[color=red][b]{Value:N0}[/b][/color]"
-
-msgid "{1.DisplayName} Protection: [color=green][b]+{0:N0}[/b][/color]"
-msgstr "{1.DisplayName}の防護値：[color=green][b]+{0:N0}[/b][/color]"
-
-msgid "{DamageType.DisplayName} Protection: [color=green][b]+{Value:N0}[/b][/color]"
-msgstr "{DamageType.DisplayName}の防護値：[color=green][b]+{Value:N0}[/b][/color]"
+msgid "Login failed."
+msgstr "ログインに失敗しました。"
 
 msgid "Major"
 msgstr "メジャー"
@@ -41527,9 +41572,6 @@ msgstr "キャベツの種"
 msgid "Careful Extractor Gloves"
 msgstr "精密採取の手袋"
 
-msgid "Caribou"
-msgstr "カリブー"
-
 msgid "Caribou Hide"
 msgstr "カリブーの皮"
 
@@ -41605,9 +41647,6 @@ msgstr "没収された入館証"
 msgid "Corn Seed"
 msgstr "トウモロコシの種"
 
-msgid "Cow"
-msgstr "牛"
-
 msgid "Craftman's Monocle"
 msgstr "職人の片眼鏡"
 
@@ -41664,9 +41703,6 @@ msgstr "深海の発光石"
 
 msgid "Desert Spice Jar"
 msgstr "砂漠の香辛料の瓶"
-
-msgid "Diamond Golem"
-msgstr "ダイヤモンドのゴーレム"
 
 msgid "Dire Alpha Wolf Trophy (c)"
 msgstr "恐狼の群れの長の戦利品（c）"
@@ -41842,9 +41878,6 @@ msgstr "上級近接のお守り"
 msgid "Elite Amulet of Ranged"
 msgstr "上級遠隔のお守り"
 
-msgid "Elk"
-msgstr "エルク"
-
 msgid "Elk Hide"
 msgstr "エルクの皮"
 
@@ -41868,9 +41901,6 @@ msgstr "エメラルドのチョウの翅（c）"
 
 msgid "Emerald Gemscale"
 msgstr "エメラルドの宝石鱗"
-
-msgid "Emerald Golem"
-msgstr "エメラルドのゴーレム"
 
 msgid "Emerald Greentail Feather (c)"
 msgstr "エメラルドの緑尾鳥の羽根（c）"
@@ -42159,9 +42189,6 @@ msgstr "象牙の図書館の鍵"
 
 msgid "Ivory Athenaeum Robe"
 msgstr "象牙の図書館のローブ"
-
-msgid "Jadestone Golem"
-msgstr "ジェイドストーンのゴーレム"
 
 msgid "Jewelled Necklace"
 msgstr "宝石付きの首飾り"
@@ -42487,9 +42514,6 @@ msgstr "幻影の短杖"
 msgid "Phantom Veil"
 msgstr "幻影のヴェール"
 
-msgid "Pig"
-msgstr "ブタ"
-
 msgid "Pile of Silt"
 msgstr "泥の山"
 
@@ -42688,9 +42712,6 @@ msgstr "ロイヤルハニー"
 msgid "Ruby Gemscale"
 msgstr "ルビーの宝石鱗"
 
-msgid "Ruby Golem"
-msgstr "ルビーのゴーレム"
-
 msgid "Rune Boots (c)"
 msgstr "ルーンのブーツ（c）"
 
@@ -42772,9 +42793,6 @@ msgstr "サファイアの青尾鳥の羽根（c）"
 msgid "Sapphire Gemscale"
 msgstr "サファイアの宝石鱗"
 
-msgid "Sapphire Golem"
-msgstr "サファイアのゴーレム"
-
 msgid "Scabjaw Beast Horn"
 msgstr "スキャブジョーの獣の角"
 
@@ -42826,9 +42844,6 @@ msgstr "サメの歯のネックレス"
 msgid "Sharp Fletching Spike"
 msgstr "鋭い矢細工用の針"
 
-msgid "Sheep"
-msgstr "羊"
-
 msgid "Shifting Sands Amulet"
 msgstr "流砂のお守り"
 
@@ -42849,9 +42864,6 @@ msgstr "絹"
 
 msgid "Silkback Fibre"
 msgstr "絹背の繊維"
-
-msgid "Silkworm"
-msgstr "カイコ"
 
 msgid "Silt Javelin"
 msgstr "泥の投げ槍"
@@ -43117,9 +43129,6 @@ msgstr "ならず者の頭領の指輪"
 msgid "Tomato Seed"
 msgstr "トマトの種"
 
-msgid "Topaz Golem"
-msgstr "トパーズのゴーレム"
-
 msgid "Topaz Yellowtail Feather (c)"
 msgstr "トパーズの黄尾鳥の羽根（c）"
 
@@ -43296,6 +43305,42 @@ msgstr "ワイバーンの角"
 
 msgid "Yew Tree Seed"
 msgstr "イチイの種"
+
+msgid "Caribou"
+msgstr "カリブー"
+
+msgid "Cow"
+msgstr "牛"
+
+msgid "Diamond Golem"
+msgstr "ダイヤモンドのゴーレム"
+
+msgid "Elk"
+msgstr "エルク"
+
+msgid "Emerald Golem"
+msgstr "エメラルドのゴーレム"
+
+msgid "Jadestone Golem"
+msgstr "ジェイドストーンのゴーレム"
+
+msgid "Pig"
+msgstr "ブタ"
+
+msgid "Ruby Golem"
+msgstr "ルビーのゴーレム"
+
+msgid "Sapphire Golem"
+msgstr "サファイアのゴーレム"
+
+msgid "Sheep"
+msgstr "羊"
+
+msgid "Silkworm"
+msgstr "カイコ"
+
+msgid "Topaz Golem"
+msgstr "トパーズのゴーレム"
 
 msgctxt "RecipeSubcategory"
 msgid "Armour"
