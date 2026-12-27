@@ -1,25 +1,6 @@
 extends "LocalizedFormats.gd"
 
 const DIR := "res://Entities/Ranching/"
-const ENCLOSURE_STATS := "MarginContainer/MarginContainer/AnimalsContainer/StatsPanelContainer/StatsContainer/"
-const ANIMAL_STATS := "VBoxContainer/HBoxContainer/VBoxContainer/StatsContainer/"
-const FORMATS := {
-    "res://Components/Milestones/single_milestone_view.tscn": {
-        "HBoxContainer/VBoxContainer/LevelRequirement": "Level {0:N0}",
-    },
-    DIR + "ranching_enclosure_view.tscn": {
-        ENCLOSURE_STATS + "HBoxContainer/AvgHappiness": "Happiness: {0:P0}",
-        ENCLOSURE_STATS + "HBoxContainer2/AvgHunger": "Hunger: {0:P0}",
-        ENCLOSURE_STATS + "HBoxContainer3/AvgSafety": "Comfort: {0:P0}",
-        ENCLOSURE_STATS + "HBoxContainer4/AvgSatisfaction": "Satisfaction: {0:P0}",
-    },
-    DIR + "ranching_animal_breakdown.tscn": {
-        ANIMAL_STATS + "HBoxContainer2/HappinessValue": "Happiness: {0:P0}",
-        ANIMAL_STATS + "HBoxContainer3/HungerValue": "Hunger: {0:P0}",
-        ANIMAL_STATS + "HBoxContainer4/SafetyValue": "Comfort: {0:P0}",
-        ANIMAL_STATS + "HBoxContainer5/SatisfactionValue": "Satisfaction: {0:P0}",
-    },
-}
 const ACTION := DIR + "ranching_action_view.tscn"
 const CHECKLIST_ROW := DIR + "satisfaction_checklist_entry_view.tscn"
 const ANIMAL_DETAILS := DIR + "ranching_animal_details_view.tscn"
@@ -51,10 +32,6 @@ var _timer: Timer
 var _xp_total_pattern := RegEx.create_from_string("^[\\s\\x{00A0}]*(?:牧畜スキルXP \\+([0-9,]+)|\\+([0-9,]+) Ranching Skill XP)")
 var _xp_row_pattern := RegEx.create_from_string("^[\\s\\x{00A0}]+([A-Za-z][A-Za-z ]*): ([0-9,]+)")
 var _detail_row_pattern := RegEx.create_from_string("^  (.+?) x ([0-9][0-9,]*)(?: \\(\\+(-?[0-9][0-9,]*%)\\))?(?=  |$)")
-
-
-func _formats_for_scene(scene: String) -> Dictionary:
-    return FORMATS.get(scene, {})
 
 
 func _on_node_added(node: Node) -> void:

@@ -109,7 +109,7 @@ var _level_spin_boxes: Dictionary[SpinBox, String] = {}
 var _short_duration := RegEx.create_from_string("^[0-9]+[dhms](?: [0-9]+[dhms])*$")
 var _kill_time_duration := RegEx.create_from_string("(?<=\\])(?<duration>[^\\[\\]]+)以内\\[/color\\]に")
 var _inactive_duration := RegEx.create_from_string(
-    "オフラインで訓練中、\\[b\\]\\[color=white\\](?<duration>[^\\[\\]]+)\\[/color\\]\\[/b\\]の間は何もしていなかった"
+    "オフラインで訓練中、\\[b\\]\\[color=white\\](?<duration>[^\\[\\]]+)\\[/color\\]\\[/b\\]の間は何もしていませんでした"
 )
 var _bbcode_tag := RegEx.create_from_string("\\[/?[a-z]+(?:[= ][^\\]]*)?\\]")
 var _activity_duration := RegEx.create_from_string("\\[b\\](?<duration>[^\\[\\]]+)\\[/b\\]実行中$")

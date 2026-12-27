@@ -8,31 +8,6 @@ const LABELS := {
     "res://Entities/Combat/evasion_rating_row.tscn": ^"MarginContainer/EvasionRatingRow/EvasionName",
     AREA_DIR + "combat_area_button.tscn": ^"UnlockedContainer/VBoxContainer/HeaderContainer/HBoxContainer/HBoxContainer2/DisplayName",
 }
-const AVAILABLE := "{0:N0} Available"
-const EFFECT_DIR := "res://Components/CombatEffects/"
-const MAX_STACKS := {"VBoxContainer/MaxStacksLabel": "Stacks up to {0:N0} times."}
-const FORMATS := {
-    AREA_DIR + "combat_area_category_button.tscn": {
-        "HBoxContainer/TextContainer/HBoxContainer/AvailableCount": AVAILABLE,
-    },
-    AREA_DIR + "select_combat_area_panel.tscn": {
-        "VBoxContainer/Header/HBoxContainer/VBoxContainer/HBoxContainer/AvailableCount": AVAILABLE,
-    },
-    EFFECT_DIR + "damage_over_time_effect_description.tscn": {
-        "VBoxContainer/ProcIntervalLabel": "Procs once every {0:F2}s",
-        "VBoxContainer/DurationLabel": "Lasts for {0:F2}s",
-        "VBoxContainer/MaxStacksLabel": "Stacks up to {0:N0} times.",
-    },
-    EFFECT_DIR + "active_damage_over_time_effect_description.tscn": MAX_STACKS,
-    EFFECT_DIR + "stacking_effect_description.tscn": MAX_STACKS,
-    EFFECT_DIR + "active_stacking_effect_description.tscn": MAX_STACKS,
-    EFFECT_DIR + "attack_charging_effect_description.tscn": {
-        "VBoxContainer/StacksRequiredLabel": "When at {0:N0} stacks:",
-    },
-    EFFECT_DIR + "active_attack_charging_effect_description.tscn": {
-        "VBoxContainer/RequiredStacksLabel": "When at {0:N0} stacks:",
-    },
-}
 var _area_hints: Dictionary[Control, bool] = {}
 
 
@@ -69,10 +44,6 @@ func _remove_area_hint(hint: Control) -> void:
 func _update_area_hint(hint: Control) -> void:
     var text := str(TranslationServer.translate(AREA_HINT)) if _is_japanese() else AREA_HINT
     hint.call("SetInstructions", text)
-
-
-func _formats_for_scene(scene: String) -> Dictionary:
-    return FORMATS.get(scene, {})
 
 
 func _name_label_for_scene(scene: String) -> NodePath:

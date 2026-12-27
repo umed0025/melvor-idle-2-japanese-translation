@@ -2,10 +2,6 @@ extends "LocalizedFormats.gd"
 
 const RichTextPatch := preload("RichTextPatch.gd")
 const BONUS_SCENE := "res://Components/MasteryGuild/mastery_guild_bonus_view.tscn"
-const CATEGORY_BUTTON := "res://Components/MasteryGuild/mastery_guild_category_button.tscn"
-const CATEGORY_FORMATS := {
-    "UnlockedContainer/HBoxContainer/VBoxContainer/PointsPerCompletionLabel": "+{0:N0} Points per completion",
-}
 # 本体のシーンで見出しの自動翻訳が無効になっている。
 const TITLES := {
     "res://Components/MasteryGuild/mastery_guild_category_select.tscn":
@@ -33,10 +29,6 @@ func _on_node_added(node: Node) -> void:
     super._on_node_added(node)
     if node.scene_file_path == BONUS_SCENE:
         _register_description.call_deferred(node.get_instance_id())
-
-
-func _formats_for_scene(scene: String) -> Dictionary:
-    return CATEGORY_FORMATS if scene == CATEGORY_BUTTON else {}
 
 
 func _name_label_for_scene(scene: String) -> NodePath:
